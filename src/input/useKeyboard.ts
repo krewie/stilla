@@ -7,6 +7,7 @@ const KEYS: Record<string, Action> = {
     ArrowUp: "up",
     ArrowDown: "down",
     Enter: "select",
+    Escape: "back",
 };
 
 export function useKeyboard(onAction: (action: Action) => void) {

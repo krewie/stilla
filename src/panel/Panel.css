@@ -1,0 +1,29 @@
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  padding: 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgb(10 20 60 / 0.55);
+  backdrop-filter: blur(16px);
+  transform: translateX(100%);
+  transition: transform 250ms ease-out;
+}
+
+.panel.open { transform: none; }
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 14px 0;
+  font-size: 22px;
+  opacity: 0.5;
+}
+
+.option.selected { opacity: 1; }

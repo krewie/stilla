@@ -1,7 +1,7 @@
 export type Item = { id: string; title: string};
 export type Category = { id: string; title: string; items: Item[] };
 export type Direction = "left" | "right" | "up" | "down";
-export type Action = Direction | "select";
+export type Action = Direction | "select" | "back";
 
 // Tells us which category we are in and our place in each
 export type Selection = { category: number; items: number[] };
