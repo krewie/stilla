@@ -1,6 +1,7 @@
 export type Item = { id: string; title: string};
 export type Category = { id: string; title: string; items: Item[] };
-export type Action = "left" | "right" | "up" | "down";
+export type Direction = "left" | "right" | "up" | "down";
+export type Action = Direction | "select";
 
 // Tells us which category we are in and our place in each
 export type Selection = { category: number; items: number[] };
@@ -11,7 +12,7 @@ const clamp = (n: number, last: number) => Math.max(0, Math.min(n, last));
 export function move(
     menu: Category[], 
     now: Selection, 
-    action: Action): Selection {
+    action: Direction): Selection {
         const step = action === "right" || action === "down" ? 1 : -1;
 
         if (action === "left" || action === "right") {

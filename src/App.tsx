@@ -5,6 +5,8 @@ import { useKeyboard } from "./input/useKeyboard";
 import { move } from "./menu/menu";
 import type { Selection } from "./menu/menu";
 import { Xmb } from "./xmb/Xmb";
+import { nextBackground } from "./settings/background";
+import type { BackgroundChoice } from "./settings/background";
 
 export default function App() {
   const [selection, setSelection] = useState<Selection>({
@@ -12,11 +14,21 @@ export default function App() {
     items: fakeMenu.map(() => 0),
   });
 
-  useKeyboard((action) => setSelection((now) => move(fakeMenu, now, action)));
-  
+  const [background, setBackground] = useState<BackgroundChoice>("veil");
+
+  useKeyboard((action) => {
+    if (action === "select") {
+      const category = fakeMenu[selection.category];
+      const item = category.items[selection.items[selection.category]];
+      if (item.id === "s1") setBackground(nextBackground);
+      return;
+    }
+    setSelection((now) => move(fakeMenu, now, action));
+  });
+
   return (
     <>
-      <Background />
+      <Background choice={background} />
       <Xmb menu={fakeMenu} selection={selection} />
     </>
   )
