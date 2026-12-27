@@ -1,0 +1,19 @@
+.xmb {
+    position: absolute;
+    top: 35vh;
+    left: 30vw;
+}
+
+.category,
+.item {
+    position: absolute;
+    margin: 0;
+    white-space: nowrap;
+    opacity: 0.4;
+    transition: transform 250ms ease-out, opacity 250ms ease-out;
+}
+
+.category { font-size: 28px }
+.item { top: 70px; font-size: 22px; }
+
+.selected { opacity: 1; }
