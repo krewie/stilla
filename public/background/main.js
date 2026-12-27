@@ -186,7 +186,7 @@ function startGraphics() {
   resize();
 }
 
-const CLOCK_POSITION = [0, 0.02];   // from the middle of the screen
+const CLOCK_POSITION = [0.42, 0.02];   // from the middle of the screen
 
 // On a tall, narrow screen the width decides instead
 const clockSize = () => TWEAK.clockSize * Math.min(1, innerWidth / innerHeight * 1.0694);

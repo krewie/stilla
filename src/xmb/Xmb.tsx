@@ -3,7 +3,7 @@ import { fade } from "../theme/fade";
 import { icons } from "./icons";
 import "./Xmb.css";
 
-const COLUMN = 140; // space between categories
+const COLUMN = 120; // space between categories
 const ROW = 56;     // space between items
 const GAP = 116;     // extra jump, so earlier items land above the categories...
 

@@ -21,7 +21,7 @@ const settings = {
 // Try big changes first (double it, or halve it), so you can see what each one does.
 const TWEAK = {
   // the clock (these are close to the PS2's own proportions)
-  clockSize: 0.255,       // part of the screen height
+  clockSize: 0.21,       // part of the screen height
   rodLength: 0.81,
   rodThickness: 0.088,
   rodStart: 0.62,         // how far from the middle the rods begin

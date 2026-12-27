@@ -3,8 +3,9 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: 360px;
-  padding: 0 40px;
+  width: 400px;
+  padding: 0 40px 0 80px;
+  mask-image: linear-gradient(to right, transparent, black 80px);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
