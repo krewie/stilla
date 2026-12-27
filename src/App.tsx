@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Background } from "./background/Background";
+import { backgroundOptions } from "./settings/background";
+import { defaults, loadSettings, saveSettings } from "./settings/settings";
 import { fakeMenu } from "./host/fake";
 import { useKeyboard } from "./input/useKeyboard";
 import { move } from "./menu/menu";
 import type { Selection } from "./menu/menu";
 import { Panel } from "./panel/Panel";
-import { backgroundOptions } from "./settings/background";
-import type { BackgroundChoice } from "./settings/background";
 import { Xmb } from "./xmb/Xmb";
 
 export default function App() {
@@ -15,16 +15,25 @@ export default function App() {
     items: fakeMenu.map(() => 0),
   });
 
-  const [background, setBackground] = useState<BackgroundChoice>("veil");
+  const [settings, setSettings] = useState(defaults);
 
   const [cursor, setCursor] = useState<number | null>(null); // null = panel closed
+
+  // Runs once, when Stilla starts
+  useEffect(() => {
+    loadSettings().then(setSettings);
+  }, []);
 
   useKeyboard((action) => {
     // While the panel is open, it gets all the buttons
     if (cursor !== null) {
       if (action === "up") setCursor(Math.max(0, cursor - 1));
       if (action === "down") setCursor(Math.min(backgroundOptions.length - 1, cursor + 1));
-      if (action === "select") setBackground(backgroundOptions[cursor].id);
+      if (action === "select") {
+          const next = { ...settings, background: backgroundOptions[cursor].id };
+          setSettings(next);
+          saveSettings(next);
+      }
       if (action === "back") setCursor(null);
       return;
     }
@@ -34,7 +43,7 @@ export default function App() {
       const category = fakeMenu[selection.category];
       const item = category.items[selection.items[selection.category]];
       if (item.id === "s1") {
-        setCursor(backgroundOptions.findIndex((option) => option.id === background));
+        setCursor(backgroundOptions.findIndex((option) => option.id === settings.background));
       }
       return;
     }
@@ -43,9 +52,9 @@ export default function App() {
 
   return (
     <>
-      <Background choice={background} />
+      <Background choice={settings.background} />
       <Xmb menu={fakeMenu} selection={selection} />
-      <Panel options={backgroundOptions} current={background} cursor={cursor} />
+      <Panel options={backgroundOptions} current={settings.background} cursor={cursor} />
     </>
   )
 }
