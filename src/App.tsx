@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Background } from "./background/Background";
-import { backgroundOptions } from "./settings/background";
-import { defaults, loadSettings, saveSettings } from "./settings/settings";
+import { change, defaults, loadSettings, saveSettings, settingList } from "./settings/settings";
 import { fakeMenu } from "./host/fake";
 import { useKeyboard } from "./input/useKeyboard";
+import { useGamepad } from "./input/useGamepad";
 import { move } from "./menu/menu";
-import type { Selection } from "./menu/menu";
+import type { Action, Selection } from "./menu/menu";
 import { Panel } from "./panel/Panel";
 import { Xmb } from "./xmb/Xmb";
 
@@ -24,15 +24,19 @@ export default function App() {
     loadSettings().then(setSettings);
   }, []);
 
-  useKeyboard((action) => {
+  // What you're standing on, and the setting it belongs to, if it is one
+  const item = fakeMenu[selection.category].items[selection.items[selection.category]];
+  const setting = settingList.find((s) => s.id === item.id);
+
+  function onAction(action: Action) {
     // While the panel is open, it gets all the buttons
-    if (cursor !== null) {
+    if (setting && cursor !== null) {
       if (action === "up") setCursor(Math.max(0, cursor - 1));
-      if (action === "down") setCursor(Math.min(backgroundOptions.length - 1, cursor + 1));
+      if (action === "down") setCursor(Math.min(setting.options.length - 1, cursor + 1));
       if (action === "select") {
-          const next = { ...settings, background: backgroundOptions[cursor].id };
-          setSettings(next);
-          saveSettings(next);
+        const next = change(settings, setting.id, setting.options[cursor].id);
+        setSettings(next);
+        saveSettings(next);
       }
       if (action === "back") setCursor(null);
       return;
@@ -40,21 +44,24 @@ export default function App() {
 
     if (action === "back") return;
     if (action === "select") {
-      const category = fakeMenu[selection.category];
-      const item = category.items[selection.items[selection.category]];
-      if (item.id === "s1") {
-        setCursor(backgroundOptions.findIndex((option) => option.id === settings.background));
-      }
+      if (setting) setCursor(setting.options.findIndex((option) => option.id === settings[setting.id]));
       return;
     }
     setSelection((now) => move(fakeMenu, now, action));
-  });
+  }
+
+  useKeyboard(onAction);
+  useGamepad(onAction);
 
   return (
     <>
       <Background choice={settings.background} />
       <Xmb menu={fakeMenu} selection={selection} />
-      <Panel options={backgroundOptions} current={settings.background} cursor={cursor} />
+      <Panel
+        options={setting?.options ?? []}
+        current={setting ? settings[setting.id] : ""}
+        cursor={cursor}
+      />
     </>
   )
 }

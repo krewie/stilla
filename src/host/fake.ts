@@ -1,3 +1,5 @@
+import { settingList } from "../settings/settings";
+
 // A pretend Steam Deck
 export const fakeMenu = [
   {
@@ -32,9 +34,6 @@ export const fakeMenu = [
   {
     id: "settings",
     title: "Settings",
-    items: [
-      { id: "s1", title: "Background" },
-      { id: "s2", title: "Game wallpaper" },
-    ],
+    items: settingList,
   },
 ];
