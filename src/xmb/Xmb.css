@@ -1,19 +1,48 @@
 .xmb {
-    position: absolute;
-    top: 35vh;
-    left: 30vw;
+  position: absolute;
+  top: 35vh;
+  left: 30vw;
 }
 
+/* Shared by both: everything starts at the same point, then slides from there */
 .category,
 .item {
-    position: absolute;
-    margin: 0;
-    white-space: nowrap;
-    opacity: 0.4;
-    transition: transform 250ms ease-out, opacity 250ms ease-out;
+  position: absolute;
+  margin: 0;
+  white-space: nowrap;
+  transition: transform 250ms ease-out, opacity 250ms ease-out;
 }
 
-.category { font-size: 28px; font-weight: 500; }
-.item { top: 70px; font-size: 22px; }
+.category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 48px;
+  font-size: 16px;
+  font-weight: 500;
+}
 
-.selected { text-shadow: 0 0 18px rgb(50 120 255 / 0.8); }
+.item {
+  top: 110px;
+  font-size: 22px;
+}
+
+/* Only the selected category shows its name */
+.label {
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.selected .label {
+  opacity: 1;
+}
+
+/* The glow: one for text, one for icons */
+.selected {
+  text-shadow: 0 0 18px rgb(50 120 255 / 0.8);
+}
+
+.selected svg {
+  filter: drop-shadow(0 0 10px rgb(50 120 255 / 0.8));
+}
