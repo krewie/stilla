@@ -16,4 +16,4 @@
 .category { font-size: 28px }
 .item { top: 70px; font-size: 22px; }
 
-.selected { opacity: 1; }
+.selected { text-shadow: 0 0 18px rgb(50 120 255 / 0.8); }

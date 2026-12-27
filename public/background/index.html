@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stilla background</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <pre id="error" hidden></pre>
+
+  <!-- The order matters: each file uses things from the ones above it -->
+  <script src="settings.js"></script>
+  <script src="shader-background.js"></script>
+  <script src="silk.js"></script>
+  <script src="shader-clock.js"></script>
+  <script src="clock-motion.js"></script>
+  <script src="lights.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

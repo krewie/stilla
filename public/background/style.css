@@ -1,0 +1,23 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #060b1c;
+}
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Shows up if a shader has a typo in it */
+#error {
+  position: fixed;
+  inset: 16px auto auto 16px;
+  margin: 0;
+  white-space: pre-wrap;
+  color: #ffd9d9;
+}

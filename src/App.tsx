@@ -1,4 +1,5 @@
 import { act, useState } from "react";
+import { Background } from "./background/Background";
 import { fakeMenu } from "./host/fake";
 import { useKeyboard } from "./input/useKeyboard";
 import { move } from "./menu/menu";
@@ -13,5 +14,10 @@ export default function App() {
 
   useKeyboard((action) => setSelection((now) => move(fakeMenu, now, action)));
   
-  return <Xmb menu={fakeMenu} selection={selection} />;
+  return (
+    <>
+      <Background />
+      <Xmb menu={fakeMenu} selection={selection} />
+    </>
+  )
 }
