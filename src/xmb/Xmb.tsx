@@ -1,5 +1,5 @@
 import type { Category, Selection } from "../menu/menu";
-import { fade } from "../theme/focus";
+import { fade } from "../theme/fade";
 import "./Xmb.css";
 
 const COLUMN = 160; // space between categories

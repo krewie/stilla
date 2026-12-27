@@ -13,7 +13,7 @@
     transition: transform 250ms ease-out, opacity 250ms ease-out;
 }
 
-.category { font-size: 28px }
+.category { font-size: 28px; font-weight: 500; }
 .item { top: 70px; font-size: 22px; }
 
 .selected { text-shadow: 0 0 18px rgb(50 120 255 / 0.8); }
