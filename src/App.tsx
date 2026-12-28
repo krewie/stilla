@@ -29,7 +29,7 @@ export default function App() {
   const setting = settingList.find((s) => s.id === item.id);
 
   function onAction(action: Action) {
-    // While the panel is open, it gets all the buttons
+    // While the panel is open, it gets all the buttons    
     if (setting && cursor !== null) {
       if (action === "up") setCursor(Math.max(0, cursor - 1));
       if (action === "down") setCursor(Math.min(setting.options.length - 1, cursor + 1));
@@ -38,7 +38,10 @@ export default function App() {
         setSettings(next);
         saveSettings(next);
       }
-      if (action === "back") setCursor(null);
+      if (action === "back") {
+        console.log(action);
+        setCursor(null);
+      }
       return;
     }
 
@@ -51,7 +54,7 @@ export default function App() {
   }
 
   useKeyboard(onAction);
-  useGamepad(onAction);
+  useGamepad(onAction, settings.confirm);
 
   return (
     <>
