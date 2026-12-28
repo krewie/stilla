@@ -38,10 +38,7 @@ export default function App() {
         setSettings(next);
         saveSettings(next);
       }
-      if (action === "back") {
-        console.log(action);
-        setCursor(null);
-      }
+      if (action === "back") setCursor(null);
       return;
     }
 

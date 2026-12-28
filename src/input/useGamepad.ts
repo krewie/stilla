@@ -15,7 +15,6 @@ function buttonsFor(confirm: ConfirmChoice): [number, Action][] {
 }
 
 export function useGamepad(onAction: (action: Action) => void, confirm: ConfirmChoice) {
-    console.log("confirm is", confirm);
   // Always the newest version of both, so the loop below never has to restart
   const latest = useRef({ onAction, confirm });
   useEffect(() => {
