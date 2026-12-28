@@ -25,7 +25,16 @@
 
 .item {
   top: 110px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   font-size: 22px;
+}
+
+.item-icon {
+  display: flex;
+  justify-content: center;
+  width: 48px;
 }
 
 /* Only the selected category shows its name */
@@ -45,4 +54,10 @@
 
 .selected svg {
   filter: drop-shadow(0 0 10px rgb(50 120 255 / 0.8));
+}
+
+.item { animation: appear 250ms ease-out; }
+
+@keyframes appear {
+  from { opacity: 0; }
 }

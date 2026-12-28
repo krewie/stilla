@@ -1,16 +1,38 @@
 import { settingList } from "../settings/settings";
+import type { Category } from "../menu/menu";
 
 // A pretend Steam Deck
-export const fakeMenu = [
+export const fakeMenu: Category[] = [
   {
     id: "games",
     title: "Games",
     items: [
+      {
+        id: "collections",
+        title: "Collections",
+        items: [
+          {
+            id: "short",
+            title: "Short ones",
+            items: [
+              { id: "short-g1", title: "Paper Lanterns" },
+              { id: "short-g4", title: "Little Orbit" },
+            ],
+          },
+          { id: "col-g2", title: "Northbound" },
+        ],
+      },
       { id: "g1", title: "Paper Lanterns" },
-      { id: "g2", title: "Northbound" },
-      { id: "g3", title: "Salt and Iron" },
-      { id: "g4", title: "Little Orbit" },
-      { id: "g5", title: "The Long Quiet" },
+      // ...the rest of your games
+    ],
+  },
+  {
+    id: "recent_games",
+    title: "Recent Games",
+    items: [
+      { id: "rg1", title: "Final Fantasy X"},
+      { id: "rg2", title: "Resident Evil 3: Last Escape"},
+      { id: "rg3", title: "ビオハザートのファイル"},
     ],
   },
   {
